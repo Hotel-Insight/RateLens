@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<title>RateLens – værdien af dine corporate-aftaler</title>
+<meta name="claude:search" content="Dashboard til uafhængige hoteller, der viser hvad hver corporate-aftale reelt er værd. Man uploader en Excel- eller CSV-eksport, og siden beregner ADR, displacement, netto værdi og anbefalet rate pr. kunde. Lyst, rent analyseværktøj i blå og grå toner. Minder om et revenue management-regneark.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#f2f4f8;--card:#fff;--ink:#16213a;--mute:#5d6882;--line:#dde2ec;--acc:#2447c4;--g:#1c7d55;--gb:#dff3e9;--y:#9a6a00;--yb:#fbefcf;--r:#b73232;--rb:#f9dfdf;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1524;--card:#18203a;--ink:#e8ecf7;--mute:#9aa6c4;--line:#2a3558;--acc:#7f9bff;--g:#58c796;--gb:#12372a;--y:#e6b54a;--yb:#3a2e10;--r:#ff8585;--rb:#401a1a}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1524;--card:#18203a;--ink:#e8ecf7;--mute:#9aa6c4;--line:#2a3558;--acc:#7f9bff;--g:#58c796;--gb:#12372a;--y:#e6b54a;--yb:#3a2e10;--r:#ff8585;--rb:#401a1a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1040px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:26px;margin:0 0 4px;letter-spacing:-.02em}
+.sub{color:var(--mute);margin:0 0 18px;max-width:60ch}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+button,.file{font:inherit;font-weight:600;border-radius:8px;padding:9px 14px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.p{background:var(--acc);border-color:var(--acc);color:#fff}
+:root[data-theme="dark"] button.p{color:#0f1524}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) button.p{color:#0f1524}}
+button:focus-visible,input:focus-visible,label:focus-within{outline:2px solid var(--acc);outline-offset:2px}
+.file input{display:none}
+#msg{color:var(--mute);font-size:13px}
+.set{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:16px}
+.set label{display:block;font-weight:600;font-size:13px}
+.set span.v{float:right;color:var(--acc)}
+.set input[type=number]{width:100%;margin-top:6px;font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.set input[type=range]{width:100%;margin-top:10px;accent-color:var(--acc)}
+.set small{display:block;color:var(--mute);font-weight:400;margin-top:2px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.k{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.k b{display:block;font-size:22px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.k i{font-style:normal;color:var(--mute);font-size:13px}
+.k.hot b{color:var(--r)}.k.win b{color:var(--g)}
+.wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:760px}
+th,td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-size:13px;color:var(--mute);font-weight:600}
+tr:last-child td{border-bottom:0}
+.meter{display:inline-block;width:90px;height:8px;background:var(--line);border-radius:4px;vertical-align:middle;margin-left:8px;overflow:hidden}
+.meter u{display:block;height:100%;border-radius:4px}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:700}
+.G{background:var(--gb);color:var(--g)}.Y{background:var(--yb);color:var(--y)}.R{background:var(--rb);color:var(--r)}
+.neg{color:var(--r)}
+.sm{color:var(--mute);font-size:11px;font-weight:400}
+.note{color:var(--mute);font-size:13px;margin-top:14px;max-width:80ch}
+</style>
+</head>
+<body>
+<main>
+<h1>RateLens</h1>
+<p class="sub">Se hvad hver corporate-aftale reelt er værd, når du medregner den transient-omsætning, den fortrænger.</p>
+
+<div class="bar">
+<label class="file"><input type="file" id="f" accept=".xlsx,.xls,.csv">Upload Excel eller CSV</label>
+<label class="file"><input type="file" id="f3" accept=".xlsx,.xls,.csv">Upload budget</label>
+<label class="file"><input type="file" id="f4" accept=".xlsx,.xls,.csv">Upload samme tid sidste år</label>
+<label class="file"><input type="file" id="f2" accept=".xlsx,.xls,.csv">Upload dagspris (transient)</label>
+<button class="p" id="demo">Brug eksempeldata</button>
+<span id="msg"></span>
+</div>
+
+<section class="set" aria-label="Forudsætninger">
+<div><label for="t">Transient ADR (samme valuta som filen)</label><input type="number" id="t" value="1450" min="0" step="10"><small>Hent den fra din Board-eksport med knappen ovenfor, eller skriv den selv</small></div>
+<div><label for="p">Fortrængning <span class="v" id="pv"></span></label><input type="range" id="p" min="0" max="100" value="70"><small>Sandsynlighed for at kunne sælge til transient</small></div>
+<div><label for="g">Mål for corporate ADR <span class="v" id="gv"></span></label><input type="range" id="g" min="50" max="100" value="85"><small>Andel af transient ADR ved fornyelse</small></div>
+<div><label for="m">Min. værelsesnætter</label><input type="number" id="m" value="20" min="0" step="5"><small>Skjuler meget små aftaler</small></div>
+</section>
+
+<section class="kpis" id="kpis" aria-live="polite"></section>
+
+<div class="wrap"><table>
+<thead><tr id="hd"></tr></thead>
+<tbody id="rows"></tbody></table></div>
+
+<p class="note">Netto værdi = værelsesnætter × (corporate ADR − fortrængning × transient ADR). Negativ værdi betyder, at aftalen koster mere i fortrængt omsætning, end den indbringer. Tabt vs. dagspris = værelsesnætter × (transient ADR − corporate ADR): den rabat du giver, hvis alle nætter kunne være solgt til dagspris. Netto værdi tager højde for, at kun en del af dem reelt kunne. Afvigelserne viser faktisk minus budget (eller samme periode sidste år) for værelsesnætter, ADR og revenue. Tallet under er budgettets eller sidste års værdi. Med budget indlæst viser Status faktisk ADR som procent af budgetteret ADR: grøn fra 100 %, gul fra 95 %, ellers rød. Sidste år læses fra en separat eksport af netop den periode. Eksempeldata er opdigtede. Filer læses i din browser og sendes ikke videre.</p>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+var S={rows:[],t:1450,p:70,g:85,m:20,cmp:{b:{},l:{}}};
+var DEMO=[["Nordisk Energi A/S",1840,1180],["Københavns Rådgivning",1260,1090],["Danfoss Logistik",960,1320],["Medico Pharma",2150,1010],["Tech Nord ApS",720,1390],["Øresund Consulting",540,1250],["Byg & Anlæg Syd",1600,880],["Skandia Finans",410,1480],["Vestas Service",1120,1150],["Hansen Revision",330,1275],["Fjord Maskinbyg",880,990],["NordLab Research",260,1410]];
+var $=function(i){return document.getElementById(i)};
+var kr=function(n){return Math.round(n).toLocaleString("da-DK")};
+function num(v){if(typeof v==="number")return v;var s=String(v).replace(/[^\d,.\-]/g,"");if(s.indexOf(",")>-1&&s.indexOf(".")>-1)s=s.replace(/\./g,"").replace(",",".");else if(s.indexOf(",")>-1)s=s.replace(",",".");var x=parseFloat(s);return isNaN(x)?0:x}
+function load(file){
+ if(S.de){S.cmp={b:{},l:{}};S.de=false}
+ if(typeof XLSX==="undefined"){$("msg").textContent="Excel-læseren kunne ikke indlæses. Prøv igen, eller brug eksempeldata.";return}
+ var r=new FileReader();
+ r.onload=function(e){
+  try{
+   var wb=XLSX.read(e.target.result,{type:"array"});
+   var js=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:""});
+   if(!js.length)throw new Error("tom");
+   var ks=Object.keys(js[0]);
+   var f=function(re){return ks.filter(function(k){return re.test(k)&&!/\bLY\b|var|diff|total/i.test(k)})[0]};
+   var kn=f(/kunde|firma|account|company|navn/i)||ks[0];
+   var kr_=f(/room ?nights?|^rn$|værelsesn|nætter/i);
+   var ka=f(/adr|rate|gennemsnit/i);
+   var kv=f(/omsæt|revenue|rev/i);
+   if(!kr_||!(ka||kv))throw new Error("kolonner");
+   S.rows=js.map(function(o){var rn=num(o[kr_]);var adr=ka?num(o[ka]):(rn?num(o[kv])/rn:0);return [String(o[kn]).replace(/^\s*\+\s*/,"").trim(),rn,adr]}).filter(function(x){return x[0]&&!/grand total|not available|^total$/i.test(x[0])&&x[1]>0&&x[2]>0});
+   var w=S.rows.reduce(function(a,x){return [a[0]+x[1],a[1]+x[1]*x[2]]},[0,0]);if(!S.tl){S.t=Math.round(w[1]/w[0]*1.3/10)*10;$("t").value=S.t;}
+   $("msg").textContent=S.rows.length+" aftaler indlæst fra "+file.name+(S.tl?"":". Transient ADR er sat til 130% af din vægtede ADR – upload dagspris eller ret den selv.");
+   draw();
+  }catch(err){$("msg").textContent="Kunne ikke finde kolonner for kunde, værelsesnætter og ADR (eller omsætning). Tjek overskrifterne i række 1."}
+ };
+ r.readAsArrayBuffer(file);
+}
+function loadT(file){
+ if(typeof XLSX==="undefined"){$("msg").textContent="Excel-læseren kunne ikke indlæses.";return}
+ var r=new FileReader();
+ r.onload=function(e){
+  try{
+   var wb=XLSX.read(e.target.result,{type:"array"});
+   var js=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:""});
+   var ks=Object.keys(js[0]);
+   var f=function(re){return ks.filter(function(k){return re.test(k)&&!/\bLY\b|var|diff|total/i.test(k)})[0]};
+   var kn=f(/kunde|firma|segment|account|company|navn/i)||ks[0];
+   var kr_=f(/room ?nights?|^rn$|værelsesn|nætter/i),ka=f(/adr|rate|gennemsnit/i),kv=f(/omsæt|revenue|rev/i);
+   if(!ka&&!(kr_&&kv))throw new Error("kolonner");
+   var all=js.map(function(o){var rn=kr_?num(o[kr_]):1;var adr=ka?num(o[ka]):(rn?num(o[kv])/rn:0);return [String(o[kn]).replace(/^\s*\+\s*/,"").trim(),rn,adr]}).filter(function(x){return x[1]>0&&x[2]>0});
+   var use=all.filter(function(x){return !/grand total|not available|^total$/i.test(x[0])});
+   if(!use.length)use=all;
+   var a=0,b=0;use.forEach(function(x){a+=x[1];b+=x[1]*x[2]});
+   S.t=Math.round(b/a);S.tl=true;$("t").value=S.t;
+   $("msg").textContent="Transient ADR sat til "+kr(S.t)+" fra "+file.name+" ("+use.length+" rækker, vægtet).";
+   draw();
+  }catch(err){$("msg").textContent="Kunne ikke finde ADR (eller omsætning og værelsesnætter) i filen. Tjek overskrifterne i række 1."}
+ };
+ r.readAsArrayBuffer(file);
+}
+function key(s){return String(s).toUpperCase().replace(/\s+/g," ").trim()}
+function has(k){return Object.keys(S.cmp[k]).length>0}
+function sp(r){if(!has("b"))return "<span class='pill "+r.st+"'>"+LAB[r.st]+"</span>";var e=S.cmp.b[key(r.n)];if(!e)return "–";var p=r.adr/e[1]*100,c=p>=100?"G":p>=95?"Y":"R";return "<span class='pill "+c+"'>"+Math.round(p)+"%</span>"}
+var LAB={G:"Behold",Y:"Hæv rate",R:"Genforhandl"};
+function sg(n){return (n>0?"+":"")+kr(n)}
+function cell(d,c){return "<td class='"+(d<0?"neg":"")+"'>"+sg(d)+"<br><small class='sm'>"+kr(c)+"</small></td>"}
+function ec(r){var o="";["b","l"].forEach(function(k){if(!has(k))return;var e=S.cmp[k][key(r.n)];if(!e){o+="<td>–</td><td>–</td><td>–</td>";return}o+=cell(r.rn-e[0],e[0])+cell(r.adr-e[1],e[1])+cell(r.rn*r.adr-e[0]*e[1],e[0]*e[1])});return o}
+function demoE(){S.cmp={b:{},l:{}};DEMO.forEach(function(x,i){S.cmp.b[key(x[0])]=[Math.round(x[1]*(0.85+(i%5)*0.08)),Math.round(x[2]*(1.03-(i%3)*0.03))];S.cmp.l[key(x[0])]=[Math.round(x[1]*(0.8+(i%4)*0.1)),Math.round(x[2]*(0.95+(i%3)*0.02))]});S.de=true}
+function loadC(file,k){
+ if(typeof XLSX==="undefined"){$("msg").textContent="Excel-læseren kunne ikke indlæses.";return}
+ var r=new FileReader();
+ r.onload=function(e){
+  try{
+   var wb=XLSX.read(e.target.result,{type:"array"});
+   var js=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:""});
+   var ks=Object.keys(js[0]);
+   var f=function(re){return ks.filter(function(c){return re.test(c)&&!/\bLY\b|var|diff|total/i.test(c)})[0]};
+   var kn=f(/kunde|firma|account|company|navn/i)||ks[0];
+   var kr_=f(/room ?nights?|^rn$|værelsesn|nætter/i),ka=f(/adr|rate|gennemsnit/i),kv=f(/omsæt|revenue|rev/i);
+   if(!kr_||!(ka||kv))throw new Error("kolonner");
+   var m={},n=0;
+   js.forEach(function(o){var rn=num(o[kr_]);var adr=ka?num(o[ka]):(rn?num(o[kv])/rn:0);var nm=String(o[kn]).replace(/^\s*\+\s*/,"").trim();if(!nm||/grand total|not available|^total$/i.test(nm)||rn<=0||adr<=0)return;m[key(nm)]=[rn,adr];n++});
+   if(!n)throw new Error("tom");
+   if(S.de){S.cmp={b:{},l:{}};S.de=false}
+   S.cmp[k]=m;
+   $("msg").textContent=(k==="b"?"Budget":"Sidste års tal")+" indlæst for "+n+" kunder fra "+file.name+". Kunder uden tal vises med –.";
+   draw();
+  }catch(err){$("msg").textContent="Kunne ikke finde kunde, værelsesnætter og ADR (eller omsætning) i filen. Tjek overskrifterne i række 1."}
+ };
+ r.readAsArrayBuffer(file);
+}
+function draw(){
+ var t=S.t,p=S.p/100,g=S.g/100,rn=0,rev=0,red=0,up=0,net=0,lost=0,vd=0,vl=0;
+ var rows=S.rows.filter(function(x){return x[1]>=S.m}).map(function(x){
+  var n=x[1]*(x[2]-p*t),rec=Math.max(x[2],g*t),u=x[1]*(rec-x[2]),l=x[1]*(t-x[2]);
+  var st=n<0?"R":(x[2]<g*t?"Y":"G");
+  rn+=x[1];rev+=x[1]*x[2];net+=n;up+=u;lost+=l;var e0=S.cmp.b[key(x[0])];if(e0)vd+=x[1]*x[2]-e0[0]*e0[1];var e1=S.cmp.l[key(x[0])];if(e1)vl+=x[1]*x[2]-e1[0]*e1[1];if(st==="R")red++;
+  return {n:x[0],rn:x[1],adr:x[2],net:n,rec:rec,u:u,lost:l,st:st};
+ }).sort(function(a,b){return b.u-a.u});
+ var H=["Kunde","Værelsesnætter","ADR","Ift. transient","Tabt vs. dagspris","Netto værdi"].concat(has("b")?["RN vs. budget","ADR vs. budget","Revenue vs. budget"]:[]).concat(has("l")?["RN vs. sidste år","ADR vs. sidste år","Revenue vs. sidste år"]:[]).concat(["Anbefalet ADR",has("b")?"% af budget-ADR":"Status"]);
+ $("hd").innerHTML=H.map(function(h){return "<th>"+h+"</th>"}).join("");
+ var lab={G:"Behold",Y:"Hæv rate",R:"Genforhandl"};
+ var col={G:"var(--g)",Y:"var(--y)",R:"var(--r)"};
+ $("rows").innerHTML=rows.map(function(r){
+  var ratio=t?r.adr/t:0;
+  return "<tr><td>"+esc(r.n)+"</td><td>"+kr(r.rn)+"</td><td>"+kr(r.adr)+"</td><td>"+Math.round(ratio*100)+"%<span class='meter'><u style='width:"+Math.min(100,ratio*100)+"%;background:"+col[r.st]+"'></u></span></td><td class='"+(r.lost>0?"neg":"")+"'>"+kr(-r.lost)+"</td><td class='"+(r.net<0?"neg":"")+"'>"+kr(r.net)+"</td>"+ec(r)+"<td>"+kr(r.rec)+"</td><td>"+sp(r)+"</td></tr>";
+ }).join("");
+ $("kpis").innerHTML=
+  k(kr(rn),"værelsesnætter")+k(kr(rn?rev/rn:0),"vægtet ADR")+
+  (has("b")?k(kr(vd),"afvigelse mod budget i alt",vd<0?"hot":"win"):"")+(has("l")?k(kr(vl),"afvigelse mod sidste år i alt",vl<0?"hot":"win"):"")+
+  k(kr(-lost),"tabt vs. dagspris i alt",lost>0?"hot":"win")+
+  k(kr(net),"samlet netto værdi",net<0?"hot":"win")+
+  k(red+" af "+rows.length,"aftaler med negativ værdi",red?"hot":"win")+
+  k("+"+kr(up),"potentiale ved genforhandling","win");
+ $("pv").textContent=S.p+"%";$("gv").textContent=S.g+"%";
+}
+function k(b,i,c){return "<div class='k "+(c||"")+"'><b>"+b+"</b><i>"+i+"</i></div>"}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+$("demo").onclick=function(){demoE();S.tl=false;S.t=1450;$("t").value=1450;S.rows=DEMO.slice();$("msg").textContent="Opdigtede eksempeldata";draw()};
+$("f").onchange=function(e){if(e.target.files[0])load(e.target.files[0])};
+$("f2").onchange=function(e){if(e.target.files[0])loadT(e.target.files[0])};
+$("f3").onchange=function(e){if(e.target.files[0])loadC(e.target.files[0],"b")};
+$("f4").onchange=function(e){if(e.target.files[0])loadC(e.target.files[0],"l")};
+$("t").oninput=function(e){S.t=num(e.target.value);draw()};
+$("p").oninput=function(e){S.p=+e.target.value;draw()};
+$("g").oninput=function(e){S.g=+e.target.value;draw()};
+$("m").oninput=function(e){S.m=num(e.target.value);draw()};
+demoE();S.rows=DEMO.slice();$("msg").textContent="Opdigtede eksempeldata";draw();
+</script>
+</body>
+</html>

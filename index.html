@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RateLens – what your corporate agreements are really worth</title>
+<meta name="claude:search" content="Find out which corporate agreements cost you money. Upload one Excel file and get a low and high season rate per customer. Your data stays in your browser.">
+<meta name="description" content="Find out which corporate agreements cost you money. Upload one Excel file and get a low and high season rate per customer. Your data stays in your browser.">
+<meta property="og:title" content="RateLens – what are your corporate agreements worth?">
+<meta property="og:description" content="Find out which corporate agreements cost you money. Upload one Excel file and get a low and high season rate per customer. Your data stays in your browser.">
+<meta name="theme-color" content="#0b1226">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#f2f4f8;--card:#fff;--ink:#16213a;--mute:#5d6882;--line:#dde2ec;--acc:#2447c4;--g:#1c7d55;--gb:#dff3e9;--y:#9a6a00;--yb:#fbefcf;--r:#b73232;--rb:#f9dfdf;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1524;--card:#18203a;--ink:#e8ecf7;--mute:#9aa6c4;--line:#2a3558;--acc:#7f9bff;--g:#58c796;--gb:#12372a;--y:#e6b54a;--yb:#3a2e10;--r:#ff8585;--rb:#401a1a}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1524;--card:#18203a;--ink:#e8ecf7;--mute:#9aa6c4;--line:#2a3558;--acc:#7f9bff;--g:#58c796;--gb:#12372a;--y:#e6b54a;--yb:#3a2e10;--r:#ff8585;--rb:#401a1a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1040px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:26px;margin:0 0 4px;letter-spacing:-.02em}
+.sub{color:var(--mute);margin:0 0 18px;max-width:60ch}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+button,.file{font:inherit;font-weight:600;border-radius:8px;padding:9px 14px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.p,.file.p{background:var(--acc);border-color:var(--acc);color:#fff}
+:root[data-theme="dark"] button.p,:root[data-theme="dark"] .file.p{color:#0f1524}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) button.p,:root:not([data-theme="light"]) .file.p{color:#0f1524}}
+button:focus-visible,input:focus-visible,label:focus-within{outline:2px solid var(--acc);outline-offset:2px}
+.file input{display:none}
+#msg{color:var(--mute);font-size:13px}
+.set{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:16px}
+.set label{display:block;font-weight:600;font-size:13px}
+.set span.v{float:right;color:var(--acc)}
+.set input[type=number]{width:100%;margin-top:6px;font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.set input[type=range]{width:100%;margin-top:10px;accent-color:var(--acc)}
+.set small{display:block;color:var(--mute);font-weight:400;margin-top:2px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.k{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.k b{display:block;font-size:22px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.k i{font-style:normal;color:var(--mute);font-size:13px}
+.k.hot b{color:var(--r)}.k.win b{color:var(--g)}
+.wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:760px}
+th,td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-size:13px;color:var(--mute);font-weight:600}
+tr:last-child td{border-bottom:0}
+.meter{display:inline-block;width:90px;height:8px;background:var(--line);border-radius:4px;vertical-align:middle;margin-left:8px;overflow:hidden}
+.meter u{display:block;height:100%;border-radius:4px}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:700}
+.G{background:var(--gb);color:var(--g)}.Y{background:var(--yb);color:var(--y)}.R{background:var(--rb);color:var(--r)}
+.neg{color:var(--r)}
+.sm{color:var(--mute);font-size:11px;font-weight:400}
+.eyebrow{margin:0 0 4px;color:var(--acc);font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+.hero h1{font-size:clamp(26px,5vw,36px);line-height:1.1;margin:0 0 10px}
+.hero .sub{font-size:16px;max-width:62ch}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;list-style:none;padding:0;margin:16px 0 20px}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;gap:10px;align-items:flex-start}
+.steps b{background:var(--acc);color:var(--card);border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;flex:none}
+details.adv{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:10px}
+details.adv>summary{cursor:pointer;padding:11px 14px;font-weight:600;list-style:none}
+details.adv>summary::-webkit-details-marker{display:none}
+details.adv>summary::before{content:"▸ ";color:var(--acc)}
+details.adv[open]>summary::before{content:"▾ "}
+details.adv>.set,details.adv>.bar,details.adv>.kpis,details.adv>.note{margin:0 14px 14px;border:0;padding:0;background:none}
+.ins{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:16px 0}
+.ins h2{margin:0 0 4px;font-size:21px;letter-spacing:-.01em}
+.ins p{margin:0 0 12px;color:var(--mute)}
+.ins p b{color:var(--g)}
+.acts3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.act{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:12px;cursor:pointer;color:var(--ink);font-weight:400}
+.act span,.act b{display:block}
+.act .big{font-size:22px;font-weight:700;color:var(--g);font-variant-numeric:tabular-nums;margin:4px 0}
+h2.sec{font-size:18px;margin:22px 0 10px}
+.chk{display:flex;gap:6px;align-items:center;font-size:13px;font-weight:600;cursor:pointer}
+.nm{cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
+.nm:hover{color:var(--acc)}
+th[data-k]{cursor:pointer;user-select:none}
+th[data-k]:hover{color:var(--ink)}
+#q{font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-width:240px;max-width:100%}
+.ov{position:fixed;inset:0;background:rgba(10,15,30,.55);display:flex;align-items:flex-start;justify-content:center;padding:calc(20px + env(safe-area-inset-top,0px)) 16px 20px;overflow:auto;z-index:40}
+.ov[hidden]{display:none}
+.ov .card{background:var(--card);border:1px solid var(--line);border-radius:12px;max-width:640px;width:100%;padding:20px}
+.ov h2{margin:0 0 2px;font-size:22px;letter-spacing:-.02em}
+.ov dl{display:grid;grid-template-columns:1fr auto;gap:6px 16px;margin:14px 0}
+.ov dt{color:var(--mute)}
+.ov dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.rec{background:var(--bg);border-left:4px solid var(--acc);padding:10px 12px;border-radius:6px;margin:10px 0}
+.acts{display:flex;gap:10px;margin-top:14px}
+@media print{body *{visibility:hidden}#ov,#ov *{visibility:visible}#ov{position:absolute;inset:0;background:#fff;padding:0;display:block}#ov .card{border:0;background:#fff;max-width:none}#ov *{color:#111!important}.noprint{display:none!important}}
+.set select{width:100%;margin-top:6px;font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.set select+input{margin-top:8px}
+.note{color:var(--mute);font-size:13px;margin-top:14px;max-width:80ch}
+
+html{scroll-behavior:smooth}
+section[id],main[id]{scroll-margin-top:64px}
+.nav{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;gap:24px;padding:calc(14px + env(safe-area-inset-top,0px)) clamp(16px,3vw,32px) 14px;color:#fff;transition:background .3s,color .3s,box-shadow .3s}
+.nav .logo{font-weight:700;font-size:20px;letter-spacing:-.02em;color:inherit;text-decoration:none;margin-right:auto}
+.nav .links{display:flex;gap:26px}
+.nav a{color:inherit;text-decoration:none;font-weight:500}
+.nav .btn{padding:8px 14px;font-size:14px;border-radius:6px;background:#fff;color:#0b1226;font-weight:700}
+.nav.solid{background:var(--card);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.nav.solid .btn{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.btn{display:inline-block;padding:12px 20px;border-radius:6px;font-weight:700;text-decoration:none;background:#fff;color:#0b1226;border:2px solid #fff}
+.btn.ghost{background:transparent;color:#fff}
+.btn.solid{background:var(--acc);border-color:var(--acc);color:var(--card)}
+.intro{position:sticky;top:0;height:100svh;min-height:560px;overflow:hidden;background:#0b1226;color:#fff;z-index:1}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1s ease;pointer-events:none}
+.slide.on{opacity:1;pointer-events:auto}
+.slide svg,.slide .photo{position:absolute;inset:0;width:100%;height:100%}
+.slide .photo{object-fit:cover}
+.slide .shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(11,18,38,.9),rgba(11,18,38,0) 60%)}
+.cap{position:absolute;left:clamp(20px,5vw,64px);right:20px;bottom:clamp(80px,14vh,130px);max-width:780px;transform:translateY(calc(var(--p,0)*-40px));opacity:calc(1 - var(--p,0)*1.3)}
+.cap h1,.cap h2{font-size:clamp(44px,10vw,112px);line-height:.95;letter-spacing:-.045em;margin:0 0 14px;font-weight:700}
+.cap p{font-size:clamp(16px,2vw,20px);max-width:52ch;margin:0 0 22px;color:rgba(255,255,255,.86)}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.dots{position:absolute;left:clamp(20px,5vw,64px);bottom:clamp(30px,6vh,56px);display:flex;gap:8px;z-index:3}
+.dots button{position:relative;width:32px;height:3px;min-width:0;padding:0;border:0;border-radius:2px;background:rgba(255,255,255,.35);cursor:pointer}
+.dots button::after{content:"";position:absolute;inset:-12px 0}
+.dots button.on{background:#fff}
+.mouse{position:absolute;left:50%;bottom:28px;width:22px;height:36px;margin-left:-11px;border:2px solid rgba(255,255,255,.7);border-radius:12px;opacity:calc(1 - var(--p,0)*4)}
+.mouse::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:#fff;animation:wh 1.6s infinite}
+@keyframes wh{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(12px)}}
+.sheet{position:relative;z-index:2;background:var(--bg);border-radius:24px 24px 0 0;margin-top:-28px;box-shadow:0 -20px 60px rgba(0,0,0,.3)}
+.pad{padding:64px 16px 24px}
+.w{max-width:1040px;margin:0 auto}
+.big{font-size:clamp(28px,5vw,44px);letter-spacing:-.03em;line-height:1.05;margin:0 0 12px}
+.pill4{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:26px}
+.pl{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.pl .num{display:block;font-size:34px;font-weight:700;letter-spacing:-.03em;color:var(--acc);margin-bottom:6px}
+.pl h3{margin:0 0 6px;font-size:18px}
+.pl p{margin:0;color:var(--mute)}
+.toolh{margin:8px 0 6px}
+.toolh .sub{font-size:16px}
+.cta2{text-align:center}
+.cta2 .sub{margin:0 auto 20px}
+.foot{text-align:center;color:var(--mute);font-size:13px;padding:30px 16px calc(40px + env(safe-area-inset-bottom,0px))}
+.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.in{opacity:1;transform:none}
+@media (max-width:640px){.nav .links{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .reveal{opacity:1;transform:none;transition:none}.slide{transition:none}.mouse::after{animation:none}}
+@media print{.nav,.intro,#how,.cta2,.foot{display:none!important}}
+
+.disc{color:var(--mute);font-size:13px;margin:-4px 0 12px;max-width:80ch}
+.conc{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:16px 18px;margin:22px 0}
+.conc h2{margin:0 0 8px;font-size:21px;letter-spacing:-.01em}
+.conc ul{margin:0 0 8px;padding-left:20px}
+.conc li{margin:5px 0}
+
+.base{display:grid;grid-template-columns:1fr 1.2fr;gap:32px;align-items:start}
+.base p{font-size:17px;margin:0 0 14px}
+@media (max-width:760px){.base{grid-template-columns:1fr}}
+.exn{background:var(--yb);color:var(--y);border-radius:8px;padding:8px 12px;font-size:13px;font-weight:600;margin:0 0 12px}
+.exn[hidden]{display:none}
+
+.verdict{margin:0 0 14px}
+.vbar{display:flex;gap:3px;border-radius:10px;overflow:hidden;min-height:46px}
+.sg{display:flex;align-items:center;justify-content:center;gap:6px;color:#fff;font-weight:600;font-size:14px;padding:10px 8px;white-space:nowrap}
+.sg b{font-size:20px}
+:root[data-theme="dark"] .sg{color:#0f1524}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sg{color:#0f1524}}
+.vleg{color:var(--mute);font-size:13px;margin-top:6px}
+.tb{display:inline-block;font-size:11px;font-weight:600;padding:1px 7px;border-radius:99px;background:var(--line);margin-left:6px;vertical-align:1px}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+#kpis{display:block}
+.k{display:flex;flex-direction:column;gap:2px}
+.k i{line-height:1.35}
+.sm{font-size:12px}
+table{min-width:640px}
+.conc ul{margin-top:0}
+@media (max-width:640px){.sg{font-size:12px;padding:10px 4px}.sg b{font-size:16px}}
+.callout{border-left:4px solid var(--acc);background:var(--card);border-radius:0 10px 10px 0;padding:12px 16px;font-size:16px!important}
+[hidden]{display:none!important}
+.up{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px 18px 8px;margin-bottom:16px}
+.up .steps li{background:var(--bg)}.up .steps button,.up .steps .file{display:inline-block;margin-top:8px}
+.up .disc{margin:0 0 10px}
+.parts{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}.parts:empty{display:none}
+#msg{margin:0 0 8px;font-size:14px}#msg:empty{display:none}#msg.err{color:var(--r)}
+.tag{font-size:13px;padding:3px 10px;border-radius:99px;background:var(--line)}.tag.ok{background:var(--gb);color:var(--g)}
+.set.flat{border:0;padding:0;background:none}
+.two{display:flex;gap:8px}.set .two select{min-width:0}
+.sub{margin-bottom:14px}
+td.l,th.l{text-align:left}
+.up_{color:var(--g);font-weight:600}
+.brief table{min-width:0;margin:10px 0}.brief th,.brief td{padding:7px 8px;white-space:normal}
+.brief h3{font-size:15px;margin:16px 0 4px}.brief ul{margin:4px 0;padding-left:20px}.brief li{margin:5px 0}.brief p{margin:4px 0}
+.contact{background:#0b1226;color:#fff;border-radius:16px;padding:clamp(24px,5vw,48px)}.contact p{max-width:56ch;color:rgba(255,255,255,.86)}
+.contact .btn.ghost{border:2px solid #fff;cursor:pointer;font:inherit;font-weight:700}.contact .btn{border-radius:6px}.addr{user-select:all;margin-bottom:0;overflow-wrap:anywhere}
+.note p{margin:0 0 10px}details.adv>.note{margin-top:0}
+.intro{height:72svh;min-height:500px}.cap{bottom:clamp(70px,11vh,110px)}
+@media (max-width:640px){.cap h1,.cap h2{font-size:44px}.nav{gap:12px}.nav .btn{white-space:nowrap}}
+@media print{#contact,#base,.sheet>section{display:none!important}body{background:#fff}#ov .wrap{border:0}}
+.act .pill{display:inline-block;margin-top:4px}
+.brief td:last-child,.brief td:nth-child(5),.brief td:nth-child(6){white-space:nowrap}
+@media (max-width:640px){.ov .card{padding:16px}.brief th,.brief td{padding:7px 4px;font-size:13px}}
+@media print{body.brf>*:not(#ov){display:none!important}body.brf #ov{position:static}}
+</style>
+</head>
+<body>
+<nav class="nav" id="nav"><a class="logo" href="#top">RateLens</a><div class="links"><a href="#tool">See the example</a><a href="#how">What you get</a><a href="#base">Base business</a></div><a class="btn" href="#contact">Contact</a></nav>
+<section class="intro" id="top" aria-label="Introduction">
+<div class="slides"><div class="slide on"><svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="sk1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1226"/><stop offset=".62" stop-color="#1d2f5c"/><stop offset="1" stop-color="#e08a4b"/></linearGradient></defs><rect width="1200" height="700" fill="url(#sk1)"/><g fill="#0a1020" opacity=".9"><rect x="40" y="420" width="120" height="280"/><rect x="170" y="360" width="90" height="340"/><rect x="1060" y="400" width="110" height="300"/><rect x="940" y="470" width="110" height="230"/></g><rect x="560" y="110" width="400" height="590" fill="#0f1a36"/><rect x="560" y="110" width="400" height="8" fill="#f2b84b"/><g id="w1"></g><rect x="520" y="560" width="480" height="140" fill="#0c142b"/><rect x="700" y="610" width="120" height="90" fill="#f2b84b" opacity=".9"/><text x="760" y="88" text-anchor="middle" font-family="Instrument Sans,system-ui,sans-serif" font-size="34" font-weight="700" letter-spacing="14" fill="#f2b84b">HOTEL</text></svg><div class="shade"></div><div class="cap"><h1>RateLens</h1><p>Find out which corporate agreements cost you money. No new system, no integration, just one Excel file.</p><div class="cta"><a class="btn" href="#tool">See the example</a><a class="btn ghost" href="#contact">Contact</a></div></div></div><div class="slide"><svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="g2" cx=".8" cy=".2" r=".8"><stop offset="0" stop-color="#2a3f7a"/><stop offset="1" stop-color="#0b1226"/></radialGradient></defs><rect width="1200" height="700" fill="url(#g2)"/><g transform="translate(380,-10) scale(.68)"><g stroke="#fff" opacity=".1"><path d="M80 200H1140M80 260H1140M80 320H1140M80 380H1140M80 440H1140M80 500H1140"/></g><path d="M80 460C220 440 300 300 440 320C580 340 700 180 820 200C940 220 1040 120 1140 150L1140 470C1000 480 1000 495 760 500C520 505 300 515 80 520Z" fill="#f2b84b" opacity=".2"/><path d="M80 460C220 440 300 300 440 320C580 340 700 180 820 200C940 220 1040 120 1140 150" fill="none" stroke="#f2b84b" stroke-width="6" stroke-linecap="round"/><path d="M80 520C300 515 520 505 760 500C1000 495 1000 480 1140 470" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><g font-family="Instrument Sans,system-ui,sans-serif" font-weight="700"><text x="860" y="170" font-size="26" fill="#f2b84b">BAR</text><text x="860" y="540" font-size="26" fill="#fff">Negotiated rate</text><rect x="930" y="290" width="190" height="70" rx="12" fill="#f2b84b"/><text x="1025" y="338" text-anchor="middle" font-size="38" fill="#0b1226">−18 %</text></g></g></svg><div class="shade"></div><div class="cap"><h2>BAR versus negotiated rate</h2><p>See how much discount each customer gets, and what it costs you on the nights you could have sold the room at BAR.</p><div class="cta"><a class="btn" href="#tool">See the example</a><a class="btn ghost" href="#contact">Contact</a></div></div></div><div class="slide"><svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1226"/><stop offset="1" stop-color="#1b2d63"/></linearGradient></defs><rect width="1200" height="700" fill="url(#g3)"/><g transform="translate(640,70) rotate(-6)"><rect width="300" height="400" rx="14" fill="#f4f6fb"/><rect x="30" y="46" width="140" height="14" rx="4" fill="#16213a"/><g fill="#c9d0e0"><rect x="30" y="86" width="240" height="8" rx="4"/><rect x="30" y="112" width="220" height="8" rx="4"/><rect x="30" y="138" width="240" height="8" rx="4"/><rect x="30" y="164" width="180" height="8" rx="4"/><rect x="30" y="206" width="240" height="8" rx="4"/><rect x="30" y="232" width="200" height="8" rx="4"/></g><path d="M40 330C70 290 90 360 120 320S160 300 200 330" fill="none" stroke="#2447c4" stroke-width="4" stroke-linecap="round"/></g><g transform="translate(850,290) rotate(12)"><rect width="300" height="190" rx="18" fill="#f2b84b"/><rect y="44" width="300" height="34" fill="#16213a" opacity=".85"/><rect x="24" y="110" width="52" height="40" rx="8" fill="#16213a" opacity=".25"/><text x="276" y="166" text-anchor="end" font-family="Instrument Sans,system-ui,sans-serif" font-size="22" font-weight="700" letter-spacing="4" fill="#16213a">HOTEL</text></g><g transform="translate(560,430) rotate(-10)"><path d="M0 40L40 0H200Q220 0 220 20V80Q220 100 200 100H40Z" fill="#fff"/><circle cx="36" cy="50" r="8" fill="#1b2d63"/><text x="130" y="68" text-anchor="middle" font-family="Instrument Sans,system-ui,sans-serif" font-size="38" font-weight="700" fill="#16213a">1.230</text></g></svg><div class="shade"></div><div class="cap"><h2>From numbers to negotiation</h2><p>Get a low and high season rate per customer, and a brief that prepares you for the meeting.</p><div class="cta"><a class="btn" href="#tool">See the example</a><a class="btn ghost" href="#contact">Contact</a></div></div></div></div>
+<div class="dots"><button aria-label="Show 1" class="on"></button><button aria-label="Show 2"></button><button aria-label="Show 3"></button></div>
+<div class="mouse" aria-hidden="true"></div>
+</section>
+<div class="sheet">
+<main id="tool">
+<header class="toolh"><p class="eyebrow">Your agreements</p><h2 class="big">Keep, raise or renegotiate</h2><p class="sub">One clear answer per customer: what to do, at what rate in low and high season, and why.</p></header>
+
+<p class="exn" id="exn">You are looking at a fictional hotel with fictional customers, for the full year. Use your own file to see your own numbers.</p>
+<div class="bar"><button class="p" id="own" aria-expanded="false" aria-controls="up">Use your own numbers</button><button id="demo" hidden>Back to the example</button></div>
+
+<section class="up" id="up" hidden aria-label="Use your own numbers">
+<ol class="steps">
+<li><b>1</b><div><strong>Download the template</strong><br><button id="tpl">Download template (Excel)</button></div></li>
+<li><b>2</b><div><strong>Fill in three sheets</strong><br><span class="sm">Agreements, BAR per night and Customer nights.</span></div></li>
+<li><b>3</b><div><strong>Upload it</strong><br><label class="file p"><input type="file" id="f" accept=".xlsx,.xls,.csv" multiple>Upload your file</label></div></li>
+</ol>
+<p class="disc"><b>Quick check:</b> fill in only your 30 to 60 busiest nights, and which customers stayed on them. <b>Full analysis:</b> fill in the whole year, with occupancy, and you also get the exact discount on the nights each customer stayed. You can start with the Agreements sheet alone, but then RateLens can only check the rate, not displacement.</p>
+<p class="disc">All figures must be net (excluding VAT and after commission), including BAR, and in one currency. BAR is the flexible rate on your own website. Your file is read in your browser and is not sent anywhere.</p>
+</section>
+<p id="msg" role="status"></p>
+<div id="parts" class="parts"></div>
+
+<section id="need" class="ins" hidden>
+<h2>One thing missing: your BAR</h2><p>Your file has no BAR for the whole year. Enter the average flexible rate on your website for each season, net of VAT.</p>
+<div class="set flat"><div><label for="nl">Average BAR, low season</label><input type="number" id="nl" min="0" step="5"></div><div><label for="nh">Average BAR, high season</label><input type="number" id="nh" min="0" step="5"></div></div>
+<button class="p" id="ngo">Show my results</button>
+</section>
+
+<div id="res">
+<section id="kpis" aria-live="polite"></section>
+<section class="ins" id="ins"></section>
+
+<h2 class="sec">All customers</h2>
+<div class="bar"><input type="search" id="q" placeholder="Search customer…" aria-label="Search customer">
+<label class="chk"><input type="checkbox" id="fu"> Show all columns</label>
+<label class="chk"><input type="checkbox" id="an"> Hide customer names</label></div>
+<div class="wrap"><table>
+<thead><tr id="hd"></tr></thead>
+<tbody id="rows"></tbody></table></div>
+<p class="sm" style="margin-top:8px">Click a customer for the meeting brief, and a column heading to sort.</p>
+</div>
+
+<details class="adv" id="asm" style="margin-top:20px"><summary id="sm1">Assumptions</summary>
+<section class="set" aria-label="Assumptions">
+<div><label for="m1">High season</label><div class="two"><select id="m1" aria-label="High season from"></select><select id="m2" aria-label="High season to"></select></div><small>From and to month. Every other month is low season.</small></div>
+<div><label for="g">Target rate <span class="v" id="gv"></span></label><input type="range" id="g" min="50" max="100" value="85"><small>The lowest rate you want, as a share of BAR. Below it, the agreement is marked Raise rate.</small></div>
+<div><label for="o">A night is busy from <span class="v" id="ov_"></span></label><input type="range" id="o" min="80" max="100" value="95"><small>Occupancy at which a corporate room takes the place of a BAR guest. Used when your file has occupancy.</small></div>
+<div><label for="p">Chance of selling the room at BAR on a busy night <span class="v" id="pv"></span></label><input type="range" id="p" min="0" max="100" value="100"><small>Lower it if you are not sure the room would have sold.</small></div>
+<div><label for="bl">Average BAR, low season</label><input type="number" id="bl" min="0" step="5"><small id="bn">Calculated from your BAR per night when the whole year is filled in.</small></div>
+<div><label for="bh">Average BAR, high season</label><input type="number" id="bh" min="0" step="5"></div>
+<div><label for="ex">Extra profit per corporate night</label><input type="number" id="ex" value="0" min="0" step="5"><small>Breakfast, bar, parking and so on, after costs.</small></div>
+<div><label for="co">Cost per occupied room</label><input type="number" id="co" value="0" min="0" step="5"><small>Cleaning, laundry and amenities.</small></div>
+<div><label for="m">Hide small agreements</label><input type="number" id="m" value="20" min="0" step="5"><small>Agreements with fewer nights than this are hidden.</small></div>
+</section>
+</details>
+<details class="adv"><summary>Also compare with budget and last year</summary>
+<div class="bar">
+<label class="file"><input type="file" id="f3" accept=".xlsx,.xls,.csv">Upload budget</label>
+<label class="file"><input type="file" id="f4" accept=".xlsx,.xls,.csv">Upload same time last year</label>
+</div><p class="disc" style="margin:0 14px 14px">Columns: Customer, Room Nights and Negotiated rate. The comparison shows under “Show all columns” and in each brief.</p></details>
+<details class="adv"><summary>How we calculate</summary>
+<div class="note">
+<p><b>Displacement</b> counts only on busy nights, because on a quiet night the room would have stood empty. Cost of busy nights = nights on busy dates × (BAR that night × chance of selling − the customer's rate that night).</p>
+<p><b>Value of the agreement</b> = everything the customer brings in (room revenue plus extras, minus room cost) minus what those rooms would have earned at BAR on busy nights. Below zero means you would have earned more without the agreement.</p>
+<p><b>Keep</b>: at or above your target in both seasons. <b>Raise rate</b>: below target in at least one season. <b>Renegotiate</b>: the agreement has a negative value, for the year or in one of the seasons.</p>
+<p><b>Proposed rate</b> per season = the highest of today's rate, the target share of BAR and the break-even rate, rounded up to the nearest 5. Break-even is the rate at which the agreement earns the same as having no agreement.</p>
+<p><b>LRA</b> (last room availability) means the customer can always book the agreed rate. Its price is what the customer still costs on busy nights at the proposed rates, spread over all of the customer's nights.</p>
+<p><b>Gain</b> assumes the same number of nights at the new rate. A customer may book fewer nights when the rate goes up. Results describe the period in your file, so next year's busy nights are still your own judgement.</p>
+</div>
+</details>
+</main>
+
+<section id="how" class="pad"><div class="w">
+<p class="eyebrow reveal">What you get</p>
+<h2 class="big reveal">Find out which corporate agreements cost you money</h2>
+<p class="sub reveal">No new system and no integration. One Excel file.</p>
+<div class="pill4">
+<div class="pl reveal"><h3>The real cost of busy nights</h3><p>A discounted room only costs you money when you could have sold it at BAR. RateLens counts exactly those nights.</p></div>
+<div class="pl reveal"><h3>A rate for each season</h3><p>A proposed low and high season rate per customer, as a fixed rate or as a discount off BAR.</p></div>
+<div class="pl reveal"><h3>The price of LRA</h3><p>See what it costs to promise the last room, and what to ask for it.</p></div>
+<div class="pl reveal"><h3>Your data stays with you</h3><p>The file is read in your browser and is not sent anywhere.</p></div>
+</div></div></section>
+<section id="base" class="pad"><div class="w base">
+<div><p class="eyebrow reveal">Base business</p><h2 class="big reveal">Corporate agreements are the hotel's foundation</h2></div>
+<div class="reveal">
+<p>Corporate customers come back again and again, and their nights fill the hotel when it would otherwise be quiet. That is worth a discount.</p>
+<p>On the busiest nights it is the other way round: every discounted room takes the place of a guest who would have paid BAR. An agreement can be good in February and expensive in June.</p>
+<p class="callout"><b>Your customer can already see how your rate performs against the market. Can you?</b> Several large booking tools compare negotiated rates with public prices, and the buyer brings the numbers to the next negotiation. With RateLens, you have them first.</p>
+</div></div></section>
+<section id="contact" class="pad"><div class="w contact">
+<h2 class="big">Want a second pair of eyes on your agreements?</h2>
+<p>Write a few lines about your hotel: how many rooms, and roughly how many corporate agreements. Please do not attach customer data to the first email.</p>
+<div class="cta"><a class="btn" href="mailto:patrick.caspersen91@gmail.com?subject=RateLens%20%E2%80%93%20our%20corporate%20agreements&amp;body=Hotel%3A%0D%0ANumber%20of%20rooms%3A%0D%0ANumber%20of%20corporate%20agreements%3A%0D%0AWhat%20I%20would%20like%20help%20with%3A%0D%0A">Send an email</a><button class="btn ghost" id="cp">Copy address</button></div>
+<p class="addr" id="addr">patrick.caspersen91@gmail.com</p>
+</div></section>
+<footer class="foot">RateLens · <a href="#contact" style="color:inherit">Contact</a></footer>
+</div>
+
+<div id="ov" class="ov" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="ovt"><div id="ovb"></div><div class="acts noprint"><button class="p" id="pr">Print / save as PDF</button><button id="cl">Close</button></div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@e965/xlsx@0.20.3/dist/xlsx.full.min.js" integrity="sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT" crossorigin="anonymous"></script>
+<script>
+(function(){"use strict";
+var $=function(i){return document.getElementById(i)};
+var MAIL="patrick.caspersen91@gmail.com";
+var MO=["January","February","March","April","May","June","July","August","September","October","November","December"];
+var LAB={G:"Keep",Y:"Raise rate",R:"Renegotiate"},COL={G:"g",Y:"y",R:"r"};
+var S={ag:null,nt:null,st:null,cmp:{b:{},l:{}},de:true,g:.85,o:.95,p:1,bl:null,bh:null,ex:0,co:0,m:20,m1:4,m2:8,full:false,an:false,q:"",sk:"gain",sd:-1,vis:[],top:[]};
+var fmt=function(n){return (Math.round(n)||0).toLocaleString("en-GB")};
+var sg=function(n){return (Math.round(n)>0?"+":"")+fmt(n)};
+var pc=function(x){return Math.round(x*100)+" %"};
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function key(s){return String(s).toUpperCase().replace(/\s+/g," ").trim()}
+function clean(s){return String(s).replace(/^\s*[+\-]\s+/,"").replace(/\s+/g," ").trim()}
+/* Numbers stored as text: 1,200 and 1.200 are thousands, 87,5 and 87.5 are decimals */
+function num(v){
+ if(typeof v==="number")return isFinite(v)?v:0;
+ var s=String(v==null?"":v).replace(/[^\d,.\-]/g,"").replace(/^[.,]+|[.,]+$/g,"");if(!s)return 0;
+ var c=s.lastIndexOf(","),d=s.lastIndexOf(".");
+ if(c>-1&&d>-1){var t=c>d?".":",";s=s.split(t).join("");s=s.replace(",",".")}
+ else if(c>-1||d>-1){var x=c>-1?",":".",a=s.split(x);
+  if(a.length>2||(a[1].length===3&&/^-?[1-9]\d{0,2}$/.test(a[0])))s=a.join("");else s=a.join(".")}
+ var n=parseFloat(s);return isNaN(n)?0:n}
+function iso(y,m,d){y=+y;m=+m;d=+d;if(m<1||m>12||d<1||d>31)return "";return y+"-"+("0"+m).slice(-2)+"-"+("0"+d).slice(-2)}
+function dkey(v){
+ if(typeof v==="number")return v>20000&&v<80000?new Date(Math.round((Math.floor(v)-25569)*864e5)).toISOString().slice(0,10):"";
+ var t=String(v).trim(),m=t.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/);if(m)return iso(m[1],m[2],m[3]);
+ m=t.match(/^(\d{1,2})[.\/-](\d{1,2})[.\/-](\d{4}|\d{2})(?!\d)/);
+ if(m){var y=m[3].length===2?"20"+m[3]:m[3];return +m[2]>12?iso(y,m[1],m[2]):iso(y,m[2],m[1])}return ""}
+function mon(d){return +d.slice(5,7)-1}
+function isHi(m){return S.m1<=S.m2?(m>=S.m1&&m<=S.m2):(m>=S.m1||m<=S.m2)}
+function hiShare(){var n=0;for(var i=0;i<12;i++)if(isHi(i))n++;return n/12}
+
+/* ---------- reading files ---------- */
+var H={cust:/^(customer|company|account|client|customer name|account name|company name)$/i,rn:/^(room ?nights?|nights|rn|rooms)$/i,rate:/^(negotiated ?rate|agreed ?rate|adr|rate|average rate)$/i,
+ bar:/^(bar|retail ?adr.*|flexible rate|best available rate|average bar)$/i,date:/^(date|night|stay ?date|business ?date)$/i,occ:/^(occupancy|occ)( ?%| ?\(%\))?$/i,type:/^agreement ?type$/i,lra:/^lra$/i,
+ lo:/^low season rate$/i,hi:/^high season rate$/i,hn:/^high season nights$/i};
+function cols(js){var ks=[],o={};js.slice(0,50).forEach(function(r){Object.keys(r).forEach(function(k){if(ks.indexOf(k)<0)ks.push(k)})});
+ Object.keys(H).forEach(function(h){o[h]=ks.filter(function(k){return H[h].test(String(k).trim())})[0]});return o}
+function bad(n){return !n||/^(grand total|total|not available|n\/a)$/i.test(n)}
+function parse(js){
+ var c=cols(js);
+ if(c.date&&c.cust&&c.rn){
+  var a=[],sk=0;js.forEach(function(r){var n=clean(r[c.cust]),d=dkey(r[c.date]),rn=num(r[c.rn]);if(bad(n)||(!d&&!rn))return;if(!d||rn<=0){sk++;return}a.push([n,d,rn,c.rate?num(r[c.rate]):0])});
+  return {k:"st",v:a,n:a.length,sk:sk}}
+ if(c.date&&c.bar){
+  var m={},n=0,mx=0,s2=0;js.forEach(function(r){var d=dkey(r[c.date]),b=num(r[c.bar]);if(b<=0)return;if(!d){s2++;return}var oc=c.occ&&String(r[c.occ]).trim()!==""?num(r[c.occ]):null;if(oc!==null)mx=Math.max(mx,oc);if(!m[d])n++;m[d]=[b,oc]});
+  if(mx>1.5)Object.keys(m).forEach(function(d){if(m[d][1]!==null)m[d][1]/=100});
+  return {k:"nt",v:m,n:n,sk:s2}}
+ if(c.cust&&c.rn&&c.rate){
+  var g={},ord=[],s3=0;js.forEach(function(r){var nm=clean(r[c.cust]),rn=num(r[c.rn]),ra=num(r[c.rate]);if(bad(nm))return;if(rn<=0||ra<=0){if(rn||ra)s3++;return}
+   var k=key(nm),q=g[k];if(!q){q=g[k]={n:nm,rn:0,rev:0,br:0,bn:0,hn:null,lo:0,hi:0,ty:"",lra:null};ord.push(k)}
+   q.rn+=rn;q.rev+=rn*ra;var b=c.bar?num(r[c.bar]):0;if(b>0){q.br+=b*rn;q.bn+=rn}
+   if(c.hn&&String(r[c.hn]).trim()!=="")q.hn=(q.hn||0)+num(r[c.hn]);
+   if(c.lo)q.lo=num(r[c.lo])||q.lo;if(c.hi)q.hi=num(r[c.hi])||q.hi;
+   if(c.type){var t=String(r[c.type]);if(/dyn|%|discount/i.test(t))q.ty="D";else if(/fix|flat/i.test(t))q.ty="F"}
+   if(c.lra){var l=String(r[c.lra]).trim();if(/^(y|yes|true|1|lra)$/i.test(l))q.lra=true;else if(/^(n|no|false|0|nlra)$/i.test(l))q.lra=false}});
+  return {k:"ag",v:ord.map(function(k){return g[k]}),n:ord.length,sk:s3}}
+ return null}
+function say(t,e){$("msg").textContent=t;$("msg").className=e?"err":""}
+function read(file,cb){
+ if(typeof XLSX==="undefined"){say("The Excel reader could not be loaded. Check your connection and reload the page.",1);cb(null);return}
+ var r=new FileReader();r.onerror=function(){cb([])};
+ r.onload=function(e){var out=[];try{var csv=/\.csv$/i.test(file.name),wb=csv?XLSX.read(new TextDecoder("utf-8").decode(e.target.result),{type:"string",raw:true}):XLSX.read(e.target.result,{type:"array"});
+  wb.SheetNames.forEach(function(n){var js=XLSX.utils.sheet_to_json(wb.Sheets[n],{defval:""});if(js.length){var p=parse(js);if(p)out.push(p)}})}catch(err){out=[]}cb(out)};
+ r.readAsArrayBuffer(file)}
+function upload(files){
+ var left=files.length,got=[],fail=[];
+ [].forEach.call(files,function(f){read(f,function(o){if(o===null)return;if(o.some(function(x){return x.n}))got=got.concat(o.filter(function(x){return x.n}));else fail.push(f.name);if(--left===0)fin()})});
+ function fin(){
+  if(!got.length){say("We could not find the columns we need in "+fail.join(", ")+". Use the template and keep the headings in row 1 as they are.",1);return}
+  if(S.de){S.de=false;S.ag=S.nt=S.st=null;S.cmp={b:{},l:{}};S.bl=S.bh=null}
+  var sk=0;got.forEach(function(x){S[x.k]=x.v;sk+=x.sk});
+  say("File loaded."+(sk?" "+sk+" rows were skipped because a date, number or rate was missing.":"")+(fail.length?" Not recognised: "+fail.join(", ")+".":""));
+  S.sk="gain";S.sd=-1;draw();$("tool").scrollIntoView()}}
+function loadC(file,k){read(file,function(o){if(o===null)return;var a=o.filter(function(x){return x.k==="ag"&&x.n})[0];
+ if(!a){say("We could not find Customer, Room Nights and Negotiated rate in "+file.name+".",1);return}
+ if(S.de){say("Upload your own agreements first, then "+(k==="b"?"the budget":"last year")+".",1);return}
+ var m={};a.v.forEach(function(q){m[key(q.n)]=[q.rn,q.rev/q.rn]});S.cmp[k]=m;say((k==="b"?"Budget":"Last year")+" loaded for "+a.n+" customers.");draw()})}
+
+/* ---------- calculation ---------- */
+function hotel(){
+ var d=S.nt?Object.keys(S.nt):[],h={days:d.length,occ:0,busy:0,fullYear:d.length>=300,bl:S.bl,bh:S.bh,noOcc:false,calc:false};
+ d.forEach(function(k){if(S.nt[k][1]!==null)h.occ++});
+ h.list=d.length>0&&h.occ===0&&d.length<=120;          /* a list of busy nights only */
+ h.noOcc=d.length>120&&h.occ===0;
+ h.isBusy=function(k){var x=S.nt&&S.nt[k];if(!x)return false;return h.list||(x[1]!==null&&x[1]>=S.o-1e-9)};
+ var s=[0,0],n=[0,0];d.forEach(function(k){if(h.isBusy(k))h.busy++;var i=isHi(mon(k))?1:0;s[i]+=S.nt[k][0];n[i]++});
+ if(h.fullYear&&n[0]&&n[1]){h.calc=true;if(!h.bl)h.bl=s[0]/n[0];if(!h.bh)h.bh=s[1]/n[1]}
+ h.disp=d.length>0&&!h.noOcc&&h.busy>0&&!!S.st;return h}
+function ceil5(x){return Math.ceil((x-1e-6)/5)*5}
+function calc(){
+ var h=hotel(),by={},lost=0,unk=0;
+ (S.st||[]).forEach(function(x){var k=key(x[0]);(by[k]=by[k]||{n:x[0],r:[]}).r.push(x)});
+ var list=S.ag?S.ag.slice():[];
+ if(!S.ag)Object.keys(by).forEach(function(k){var rn=0,v=0,rr=0;by[k].r.forEach(function(x){rn+=x[2];if(x[3]>0){v+=x[2]*x[3];rr+=x[2]}});if(rr)list.push({n:by[k].n,rn:rn,rev:v/rr*rn,br:0,bn:0,hn:null,lo:0,hi:0,ty:"",lra:null})});
+ var names={};list.forEach(function(q){names[key(q.n)]=1});Object.keys(by).forEach(function(k){if(!names[k])unk++});
+ var miss=false;
+ var rows=list.map(function(q){
+  var A=q.rev/q.rn,s=(by[key(q.n)]||{r:[]}).r,tot=0,mat=0,sn=[0,0],sr=[0,0],srn=[0,0],sb=[0,0],sbn=[0,0],bz=[0,0],bar=[0,0],brt=[0,0],brn=[0,0];
+  s.forEach(function(x){var i=isHi(mon(x[1]))?1:0,d=S.nt&&S.nt[x[1]];tot+=x[2];sn[i]+=x[2];if(x[3]>0){sr[i]+=x[2]*x[3];srn[i]+=x[2]}
+   if(!d){lost+=x[2];return}mat+=x[2];sb[i]+=x[2]*d[0];sbn[i]+=x[2];
+   if(h.isBusy(x[1])){bz[i]+=x[2];bar[i]+=x[2]*d[0];if(x[3]>0){brt[i]+=x[2]*x[3];brn[i]+=x[2]}}});
+  var R=Math.max(q.rn,tot),cov=tot/R>=.9,exact=h.fullYear&&cov&&mat/R>=.9,est=false,N=[0,0];
+  if(cov&&tot){N[1]=R*sn[1]/tot}else if(q.hn!==null){N[1]=Math.min(R,q.hn)}else{N[1]=R*hiShare();est=true}
+  N[1]=Math.min(R-bz[0],Math.max(N[1],bz[1]));N[0]=R-N[1];
+  /* BAR per season */
+  var B=[h.bl,h.bh];
+  if(q.bn){var b=q.br/q.bn;if(B[0]&&B[1]){var f=b/((N[0]*B[0]+N[1]*B[1])/R);B=[B[0]*f,B[1]*f]}else B=[b,b]}
+  if(exact)for(var i=0;i<2;i++)if(sbn[i])B[i]=sb[i]/sbn[i];
+  if(!B[0]||!B[1]){miss=true;return null}
+  /* today's rate per season */
+  var ar=[A,A];
+  if(q.lo&&q.hi)ar=[q.lo,q.hi];
+  else if(q.lo&&N[1]>0)ar=[q.lo,Math.max(0,(A*R-q.lo*N[0])/N[1])];
+  else if(q.hi&&N[0]>0)ar=[Math.max(0,(A*R-q.hi*N[1])/N[0]),q.hi];
+  else if(cov&&srn[0]+srn[1]>=.9*tot)ar=[srn[0]?sr[0]/srn[0]:A,srn[1]?sr[1]/srn[1]:A];
+  else if(q.ty==="D"){var k=A*R/(N[0]*B[0]+N[1]*B[1]);ar=[B[0]*k,B[1]*k]}
+  var dis=[0,0],val=[0,0],be=[0,0],cost=0,rec=[0,0],gain=0,lra=0,st="G";
+  for(i=0;i<2;i++){
+   var bn=bz[i],bb=bar[i],base=brn[i]?brt[i]/brn[i]:(q.ty==="D"&&bn?bb/bn*ar[i]/B[i]:ar[i]);
+   dis[i]=S.p*(bb-bn*S.co);val[i]=N[i]*(ar[i]+S.ex-S.co)-dis[i];cost+=S.p*bb-bn*base;
+   be[i]=N[i]>0?Math.max(0,dis[i]/N[i]+S.co-S.ex):0;
+   var want=Math.max(S.g*B[i],be[i]);rec[i]=ar[i]>=want*.995?ar[i]:ceil5(want);
+   if(N[i]>0&&rec[i]>ar[i]&&st==="G")st="Y";gain+=N[i]*(rec[i]-ar[i]);
+   if(bn)lra+=Math.max(0,S.p*bb-bn*(q.ty==="D"?bb/bn*Math.min(1,rec[i]/B[i]):rec[i]))}
+  if(h.disp&&((N[0]>0&&val[0]<0)||(N[1]>0&&val[1]<0)||val[0]+val[1]<0))st="R";
+  var rv=N[0]*ar[0]+N[1]*ar[1],tb=N[0]*B[0]+N[1]*B[1];
+  return {q:q,n:q.n,rn:R,adr:rv/R,rev:rv,N:N,B:B,a:ar,bar:tb/R,disc:1-rv/tb,bz:bz[0]+bz[1],bzs:(bz[0]+bz[1])/R,bb:bar,cost:cost,val:val[0]+val[1],vs:val,be:be,rec:rec,r0:rec[0],r1:rec[1],gain:gain,lra:lra,lrn:lra/R,st:st,ty:q.ty,est:est,exact:exact}
+ });
+ return {h:h,rows:rows.filter(Boolean),miss:miss||!list.length,lost:lost,unk:unk,any:list.length}}
+
+/* ---------- output ---------- */
+function lbl(i){var s="";i++;while(i>0){var m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26)}return "Customer "+s}
+function pill(s){return "<span class='pill "+s+"'>"+LAB[s]+"</span>"}
+function has(k){return Object.keys(S.cmp[k]).length>0}
+function parts(c){
+ if(S.de){$("parts").innerHTML="";return}
+ var h=c.h,t=function(ok,x){return "<span class='tag"+(ok?" ok":"")+"'>"+x+"</span>"},o="";
+ o+=S.ag?t(1,S.ag.length+" agreements"):t(0,"No agreement list: built from customer nights");
+ o+=h.days?(h.noOcc?t(0,h.days+" nights with BAR, but no Occupancy: we cannot tell which nights were busy"):t(1,h.list?h.days+" busy nights":h.days+" nights with BAR, "+h.busy+" busy")):t(0,"No BAR per night yet");
+ o+=S.st?t(1,fmt(S.st.reduce(function(a,x){return a+x[2]},0))+" customer nights"):t(0,"No customer nights yet");
+ if(!h.disp)o+=t(0,"Rate check only, without displacement");
+ if(h.days&&c.lost)o+=t(0,fmt(c.lost)+" customer nights on dates without BAR");
+ if(S.ag&&c.unk)o+=t(0,c.unk+" customers with nights are not in the agreement list");
+ $("parts").innerHTML=o}
+function draw(){
+ var c=calc(),h=c.h;S.c=c;parts(c);
+ var need=c.any&&c.miss;$("need").hidden=!need;$("res").hidden=c.miss;$("exn").hidden=!S.de;$("demo").hidden=S.de;
+ if(!c.any&&!S.de)say("Add the Agreements sheet to see results.",0);
+ $("pv").textContent=pc(S.p);$("gv").textContent=pc(S.g)+" of BAR";$("ov_").textContent=pc(S.o);
+ $("bl").placeholder=h.calc?fmt(h.bl):"";$("bh").placeholder=h.calc?fmt(h.bh):"";
+ $("sm1").textContent="Assumptions: high season "+MO[S.m1]+" to "+MO[S.m2]+" · target "+pc(S.g)+" of BAR · busy from "+pc(S.o);
+ if(c.miss)return;
+ c.rows.forEach(function(r,i){r.dn=S.an?lbl(i):r.n});
+ var rows=c.rows.filter(function(r){return r.rn>=S.m}).sort(function(a,b){var k=S.sk==="n"?"dn":S.sk==="st"?"so":S.sk;if(k==="so"){a.so="GYR".indexOf(a.st);b.so="GYR".indexOf(b.st)}var x=a[k],y=b[k];return (typeof x==="string"?x.localeCompare(y):x-y)*S.sd||b.rev-a.rev});
+ var cnt={G:0,Y:0,R:0},gain=0,cost=0,rev=0,tb=0,bz=0,rn=0;rows.forEach(function(r){cnt[r.st]++;gain+=r.gain;cost+=r.cost;rev+=r.rev;tb+=r.bar*r.rn;bz+=r.bz;rn+=r.rn});
+ var seg=function(s){return cnt[s]?"<span class='sg' style='flex:"+cnt[s]+";background:var(--"+COL[s]+")'><b>"+cnt[s]+"</b> "+LAB[s]+"</span>":""};
+ var k=function(b,i,x){return "<div class='k "+(x||"")+"'><b>"+b+"</b><i>"+i+"</i></div>"};
+ $("kpis").innerHTML=rows.length?"<div class='verdict'><div class='vbar' role='img' aria-label='"+cnt.G+" keep, "+cnt.Y+" raise rate, "+cnt.R+" renegotiate'>"+seg("G")+seg("Y")+seg("R")+"</div></div><div class='kgrid'>"+
+  k("+"+fmt(gain),"possible gain at the proposed rates, same number of nights","win")+
+  (h.disp?k(fmt(cost),"what corporate rates cost you on busy nights",cost>0?"hot":"")+k(pc(bz/rn),"of corporate nights were on busy nights"):"")+
+  k(pc(1-rev/tb),"average discount off BAR")+"</div>":"<p>No agreements with at least "+S.m+" nights. Lower “Hide small agreements” under Assumptions.</p>";
+ var top=S.top=rows.filter(function(r){return r.gain>0}).sort(function(a,b){return (b.st==="R")-(a.st==="R")||b.gain-a.gain}).slice(0,3);
+ $("ins").hidden=!rows.length;
+ $("ins").innerHTML=top.length?"<h2>Start with "+(top.length===1?"this one":"these "+(top.length===2?"two":"three"))+"</h2><p>Click a customer for the meeting brief.</p><div class='acts3'>"+top.map(function(r,i){return "<button class='act' data-t='"+i+"'><b>"+esc(r.dn)+"</b>"+pill(r.st)+"<span class='big'>+"+fmt(r.gain)+"</span><span class='sm'>"+short(r)+"</span></button>"}).join("")+"</div>":"<h2>All agreements are on target</h2><p>Nothing to raise at "+pc(S.g)+" of BAR.</p>";
+ S.vis=rows.filter(function(r){return !S.q||r.dn.toLowerCase().indexOf(S.q)>-1});
+ var F=S.full,D=h.disp,HD=[["Customer","n"],["Action","st",1],["Nights","rn"],["Rate today","adr"],["Discount off BAR","disc"]];
+ if(D)HD.push(["On busy nights","bzs"]);HD.push(["Low season rate","r0"],["High season rate","r1"],["Gain","gain"]);
+ if(F){HD.push(["BAR","bar"]);if(D)HD.push(["Cost of busy nights","cost"],["Value of agreement","val"],["LRA price per night","lrn"]);if(has("b"))HD.push(["Nights vs. budget"],["Rate vs. budget"],["Revenue vs. budget"]);if(has("l"))HD.push(["Nights vs. last year"],["Rate vs. last year"],["Revenue vs. last year"])}
+ $("hd").innerHTML=HD.map(function(x){var on=x[1]&&x[1]===S.sk;return "<th"+(x[2]?" class='l'":"")+(x[1]?" data-k='"+x[1]+"' tabindex='0' aria-sort='"+(on?(S.sd>0?"ascending":"descending"):"none")+"'":"")+">"+x[0]+(on?(S.sd>0?" ▲":" ▼"):"")+"</th>"}).join("");
+ var rc=function(r,i){if(r.N[i]<.5)return "<td>–</td>";return "<td"+(r.rec[i]>r.a[i]+.5?" class='up_'":"")+">"+fmt(r.rec[i])+(r.rec[i]>r.a[i]+.5?"<br><span class='sm'>today "+fmt(r.a[i])+"</span>":"")+"</td>"};
+ $("rows").innerHTML=S.vis.map(function(r,i){return "<tr><td class='nm' data-i='"+i+"' tabindex='0' role='button'>"+esc(r.dn)+"</td><td class='l'>"+pill(r.st)+"</td><td>"+fmt(r.rn)+"</td><td>"+fmt(r.adr)+"</td><td>"+pc(r.disc)+"</td>"+(D?"<td>"+pc(r.bzs)+"</td>":"")+rc(r,0)+rc(r,1)+"<td>"+(r.gain>0?"+"+fmt(r.gain):"–")+"</td>"+
+  (F?"<td>"+fmt(r.bar)+"</td>"+(D?"<td>"+fmt(r.cost)+"</td><td class='"+(r.val<0?"neg":"")+"'>"+fmt(r.val)+"</td><td>"+(r.lrn>=.5?"+"+fmt(r.lrn):"–")+"</td>":"")+["b","l"].map(function(k){if(!has(k))return "";var e=S.cmp[k][key(r.n)];if(!e)return "<td>–</td><td>–</td><td>–</td>";return [r.rn-e[0],r.adr-e[1],r.rev-e[0]*e[1]].map(function(v){return "<td class='"+(v<0?"neg":"")+"'>"+sg(v)+"</td>"}).join("")}).join(""):"")+"</tr>"}).join("")}
+function short(r){var a=[];["Low","High"].forEach(function(t,i){if(r.N[i]>=.5&&r.rec[i]>r.a[i]+.5)a.push(t+" season "+fmt(r.a[i])+" → "+fmt(r.rec[i]))});return a.join("<br>")}
+
+/* ---------- meeting brief ---------- */
+function brief(r){
+ if(!r)return;var D=S.c.h.disp,T=["Low season","High season"],h="<div class='brief'><h2 id='ovt'>"+esc(r.dn)+"</h2><p>"+pill(r.st)+" <span class='sm'>Internal brief, not for the customer"+(S.de?" · fictional example":"")+"</span></p>";
+ var why;
+ if(r.st==="R"){var b=r.val<0?"over the year":r.vs[1]<0&&r.N[1]>0?"in high season":"in low season";why="You would have earned more without this agreement "+b+". Too many of the nights fall on dates you could have sold at BAR."}
+ else if(r.st==="Y"){var w=[];[0,1].forEach(function(i){if(r.N[i]>=.5&&r.rec[i]>r.a[i]+.5)w.push(T[i].toLowerCase())});why=(D?"The agreement makes money, but the":"The")+" rate is below your target of "+pc(S.g)+" of BAR in "+w.join(" and ")+"."}
+ else why="The rate is at or above your target in both seasons. Renew on the same terms.";
+ h+="<div class='rec'>"+why+"</div><h3>Proposed rates</h3><table><thead><tr><th></th><th>Nights</th><th>BAR</th><th>Today</th><th>Fixed rate</th><th>Or off BAR</th></tr></thead><tbody>";
+ [0,1].forEach(function(i){if(r.N[i]<.5)return;h+="<tr><td>"+T[i]+"</td><td>"+fmt(r.N[i])+(r.est?"*":"")+"</td><td>"+fmt(r.B[i])+"</td><td>"+fmt(r.a[i])+"</td><td><b>"+fmt(r.rec[i])+"</b></td><td><b>"+Math.max(0,Math.floor((1-r.rec[i]/r.B[i])*100+1e-6))+" %</b></td></tr>"});
+ h+="</tbody></table>"+(r.est?"<p class='sm'>* Estimated split. Add High season nights to the Agreements sheet, or customer nights for the whole year, for the real split.</p>":"");
+ h+=r.gain>0?"<p>Worth <b>+"+fmt(r.gain)+"</b> over the same period if the customer books the same number of nights.</p>":"";
+ if(D){h+="<h3>Why</h3><ul><li>"+fmt(r.bz)+" of "+fmt(r.rn)+" nights ("+pc(r.bzs)+") were on busy nights.</li>"+(r.bz?"<li>"+(r.cost>0?"Those nights cost you "+fmt(r.cost)+" compared with selling the rooms at BAR.":"Those nights cost you nothing compared with BAR.")+"</li>":"")+"<li>After that, the agreement is worth <b>"+fmt(r.val)+"</b> to you compared with having no agreement.</li></ul>";
+  h+="<h3>Last room availability (LRA)</h3><p>"+(r.lrn>=.5?"Promising the last room still costs "+fmt(r.lra)+" at the proposed rates. Ask for <b>+"+fmt(Math.ceil(r.lrn))+" per night</b>, or keep the right to close the rate on your busiest nights.":"LRA costs you next to nothing here, so you can offer it as a concession.")+(r.q.lra===true?" The agreement has LRA today.":r.q.lra===false?" The agreement does not have LRA today.":"")+"</p>"}
+ else h+="<h3>Displacement</h3><p>Not calculated yet. Add BAR for your busy nights, and the customer's nights on them, to see what the agreement really costs.</p>";
+ var give=[],lo=ceil5(Math.max(S.g*r.B[0],r.be[0]));
+ if(r.N[0]>=.5&&r.a[0]>lo+5&&r.rec[1]>r.a[1]+.5)give.push("You can go down to "+fmt(lo)+" in low season in return for the high season rate.");
+ [0,1].forEach(function(i){if(D&&r.N[i]>=.5&&r.be[i]>0)give.push("Walk-away rate in "+T[i].toLowerCase()+": "+fmt(ceil5(r.be[i]))+". Below that you earn more without the agreement.")});
+ if(give.length)h+="<h3>Room to negotiate</h3><ul><li>"+give.join("</li><li>")+"</li></ul>";
+ ["b","l"].forEach(function(k){if(!has(k))return;var e=S.cmp[k][key(r.n)],t=k==="b"?"budget":"last year";h+="<p class='sm'>Compared with "+t+": "+(e?sg(r.rn-e[0])+" nights, "+sg(r.adr-e[1])+" in rate, "+sg(r.rev-e[0]*e[1])+" in revenue.":"no figures.")+"</p>"});
+ $("ovb").innerHTML=h+"</div>";$("ov").hidden=false;document.body.classList.add("brf");S.back=document.activeElement;$("ov").scrollTop=0;$("cl").focus({preventScroll:true})}
+function close(){$("ov").hidden=true;document.body.classList.remove("brf");if(S.back&&S.back.focus)S.back.focus({preventScroll:true})}
+
+/* ---------- fictional example: a full year, same calculation as a real file ---------- */
+function demo(){
+ var x=11,rnd=function(){x=(x*16807)%2147483647;return x/2147483647},nt={},days=[],d=new Date(Date.UTC(2026,0,1));
+ for(var i=0;i<365;i++){var m=d.getUTCMonth(),w=d.getUTCDay(),hi=m>=4&&m<=8,oc=Math.min(1,Math.max(.35,(hi?.85:.64)+(w===2||w===3?.1:w===0?-.14:0)+(rnd()-.5)*.24)),k=d.toISOString().slice(0,10);
+  nt[k]=[Math.round((hi?1150:900)*(1+.9*(oc-.72))),Math.round(oc*100)/100];days.push([k,hi,w>0&&w<5,oc]);d.setUTCDate(d.getUTCDate()+1)}
+ var C=[["Customer A",1840,880,880,"F",function(q){return q[1]?.8:1}],["Customer B",1260,800,800,"F",function(q){return q[1]?.25:1}],["Customer C",960,850,1150,"F",function(q){return q[1]?1:.9}],["Customer D",2150,740,740,"F",function(q){return q[1]?1.5:.7}],
+  ["Customer E",720,-.12,0,"D",function(){return 1}],["Customer F",540,-.22,0,"D",function(q){return q[1]?.6:1}],["Customer G",680,760,760,"F",function(q){return q[3]>=.95?1:q[3]>.9?.1:.004}],["Customer H",410,890,1150,"F",function(q){return q[1]?.4:1}]];
+ var ag=[],st=[];C.forEach(function(c,ci){var w=days.map(function(q){return c[5](q)*(q[2]?1:.15)}),t=w.reduce(function(a,b){return a+b},0),cum=0,pr=0,rn=0,rev=0;
+  days.forEach(function(q,i){cum+=w[i]/t*c[1];var n=Math.round(cum)-pr;pr+=n;if(!n)return;var r=c[4]==="D"?Math.round(nt[q[0]][0]*(1+c[2])):(q[1]?c[3]:c[2]);st.push([c[0],q[0],n,r]);rn+=n;rev+=n*r});
+  ag.push({n:c[0],rn:rn,rev:rev,br:0,bn:0,hn:null,lo:0,hi:0,ty:c[4],lra:ci%3===0})});
+ S.ag=ag;S.nt=nt;S.st=st;S.cmp={b:{},l:{}};S.bl=S.bh=null;S.de=true;$("bl").value=$("bh").value="";S.sk="gain";S.sd=-1}
+
+/* ---------- template ---------- */
+function tpl(){
+ if(typeof XLSX==="undefined"){say("The Excel reader could not be loaded. Check your connection and reload the page.",1);return}
+ var wb=XLSX.utils.book_new(),add=function(n,rows,w){var s=XLSX.utils.aoa_to_sheet(rows);s["!cols"]=w.map(function(x){return {wch:x}});XLSX.utils.book_append_sheet(wb,s,n)};
+ add("How to fill in",[["RateLens template"],[""],["Replace the example rows with your own. Keep the sheet headings in row 1 as they are."],["All figures must be NET: excluding VAT and after commission. This applies to BAR as well. Use one currency."],[""],
+  ["1. Agreements (required)"],["Customer, Room Nights and Negotiated rate (the average rate actually paid in the period) are required."],["Optional: Low season rate and High season rate if the agreement has both, High season nights, Agreement type (Fixed or Dynamic), LRA (Yes or No), and Average BAR on the customer's nights."],[""],
+  ["2. BAR per night"],["Quick check: list only your 30 to 60 busiest nights. Leave Occupancy empty for all of them, and RateLens treats every night on the list as busy."],["Full analysis: list every night of the year, with Occupancy from 0 to 100."],["BAR is the flexible rate on your own website that night."],[""],
+  ["3. Customer nights"],["One row per customer per night. Quick check: only the nights you listed in sheet 2. Full analysis: all nights of the year."],["Use the same customer names as in Agreements. Negotiated rate is optional here. Date format: YYYY-MM-DD."],[""],["Your file is read in your browser and is not sent anywhere."]],[120]);
+ add("Agreements",[["Customer","Room Nights","Negotiated rate","Low season rate","High season rate","High season nights","Agreement type","LRA","Average BAR"],["Example A",1200,880,"","",500,"Fixed","Yes",""],["Example B",600,960,880,1100,220,"Fixed","No",""]],[26,13,16,16,16,18,16,8,14]);
+ add("BAR per night",[["Date","BAR","Occupancy"],["2026-06-02",1450,""],["2026-06-03",1520,""],["2026-09-15",1390,""]],[14,10,12]);
+ add("Customer nights",[["Customer","Date","Room Nights","Negotiated rate"],["Example A","2026-06-02",12,""],["Example A","2026-06-03",10,""],["Example B","2026-09-15",4,""]],[26,14,13,16]);
+ var b=new Blob([XLSX.write(wb,{bookType:"xlsx",type:"array"})],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}),a=document.createElement("a");
+ a.href=URL.createObjectURL(b);a.download="RateLens-template.xlsx";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},5000)}
+
+/* ---------- wiring ---------- */
+MO.forEach(function(m,i){["m1","m2"].forEach(function(k){var o=document.createElement("option");o.value=i;o.textContent=m;$(k).appendChild(o)})});$("m1").value=S.m1;$("m2").value=S.m2;
+$("own").onclick=function(){var h=$("up").hidden;$("up").hidden=!h;this.setAttribute("aria-expanded",h)};
+$("demo").onclick=function(){demo();say("");draw()};$("tpl").onclick=tpl;
+$("f").onchange=function(e){if(e.target.files.length)upload(e.target.files);setTimeout(function(){e.target.value=""},0)};
+$("f3").onchange=function(e){if(e.target.files[0])loadC(e.target.files[0],"b")};$("f4").onchange=function(e){if(e.target.files[0])loadC(e.target.files[0],"l")};
+$("ngo").onclick=function(){var l=num($("nl").value),h=num($("nh").value);if(!l||!h){say("Enter a BAR for both seasons.",1);return}S.bl=l;S.bh=h;$("bl").value=l;$("bh").value=h;say("");draw()};
+[["g",100],["o",100],["p",100]].forEach(function(x){$(x[0]).oninput=function(){S[x[0]]=this.value/x[1];draw()}});
+["bl","bh"].forEach(function(k){$(k).oninput=function(){S[k]=num(this.value)||null;draw()}});["ex","co","m"].forEach(function(k){$(k).oninput=function(){S[k]=num(this.value);draw()}});
+["m1","m2"].forEach(function(k){$(k).onchange=function(){S[k]=+this.value;draw()}});
+function hs(e){var h=e.target.closest("th[data-k]");if(!h)return;var k=h.dataset.k;if(S.sk===k)S.sd=-S.sd;else{S.sk=k;S.sd=k==="n"?1:-1}draw()}
+var ent=function(f){return function(e){if(e.key==="Enter"||e.key===" "){if(e.target.closest("[tabindex]")){e.preventDefault();f(e)}}}};
+$("hd").onclick=hs;$("hd").onkeydown=ent(hs);
+function ro(e){var c=e.target.closest(".nm");if(c)brief(S.vis[+c.dataset.i])}$("rows").onclick=ro;$("rows").onkeydown=ent(ro);
+$("ins").onclick=function(e){var c=e.target.closest(".act");if(c)brief(S.top[+c.dataset.t])};
+$("fu").onchange=function(){S.full=this.checked;draw()};$("an").onchange=function(){S.an=this.checked;draw()};$("q").oninput=function(){S.q=this.value.toLowerCase().trim();draw()};
+$("cl").onclick=close;$("ov").onclick=function(e){if(e.target===this)close()};document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!$("ov").hidden)close()});$("pr").onclick=function(){window.print()};
+$("cp").onclick=function(){var b=this,ok=function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy address"},2000)},no=function(){var r=document.createRange();r.selectNodeContents($("addr"));var s=getSelection();s.removeAllRanges();s.addRange(r)};if(navigator.clipboard)navigator.clipboard.writeText(MAIL).then(ok,no);else no()};
+window.RateLens={num:num,dkey:dkey,state:S,calc:calc};
+demo();draw();
+})();
+(function(){
+ var $=function(i){return document.getElementById(i)};
+ document.documentElement.classList.add("js");
+ var nav=$("nav"),intro=$("top"),sl=[].slice.call(document.querySelectorAll(".slide")),dots=[].slice.call(document.querySelectorAll(".dots button")),cur=0,timer;
+ var g=$("w1");if(g){var o="";for(var r=0;r<9;r++)for(var c=0;c<8;c++){var lit=((r*5+c*3+r*c)%7)<3;o+="<rect x='"+(599+c*42)+"' y='"+(140+r*46)+"' width='28' height='28' rx='3' fill='"+(lit?"#f7c86a":"#1b2a52")+"' opacity='"+(lit?".92":".9")+"'/>"}g.innerHTML=o}
+ function show(i){cur=(i+sl.length)%sl.length;sl.forEach(function(s,j){s.classList.toggle("on",j===cur)});dots.forEach(function(d,j){d.classList.toggle("on",j===cur)})}
+ function auto(){clearInterval(timer);if(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches)return;timer=setInterval(function(){show(cur+1)},7000)}
+ dots.forEach(function(d,j){d.onclick=function(){show(j);auto()}});
+ function onS(){var h=window.innerHeight||700,y=window.scrollY||0,p=Math.min(1,y/h);intro.style.setProperty("--p",p);nav.classList.toggle("solid",y>h*.6)}
+ window.addEventListener("scroll",onS,{passive:true});onS();auto();
+ var rv=[].slice.call(document.querySelectorAll(".reveal"));
+ if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});rv.forEach(function(el){io.observe(el)})}else{rv.forEach(function(el){el.classList.add("in")})}
+})();
+</script>
+</body>
+</html>

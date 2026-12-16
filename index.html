@@ -202,6 +202,7 @@ td.l,th.l{text-align:left}
 .qf,.qr{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;min-width:0}
 .qf label{display:block;font-weight:600;font-size:14px;margin-top:12px}.qf input,.qf select{width:100%;min-width:0;font:inherit;font-size:16px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);margin-top:4px}
 table.qt{min-width:0;table-layout:fixed}.qt th,.qt td{border:0;padding:4px 0 4px 8px;white-space:normal;text-align:left}.qt tbody th{padding-left:0;color:var(--ink);font-size:14px}.qt td input{margin-top:0}
+.q2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;align-items:end}.loy{border-left:4px solid var(--g);padding:6px 10px;background:var(--bg);border-radius:6px}.loy.pb{border-color:var(--r)}
 .qr h3{font-size:21px;margin:8px 0 6px;line-height:1.25}.qr p{margin:8px 0}.lim{position:relative;height:14px;border-radius:7px;margin:14px 0 6px;overflow:hidden;display:flex}.lim i{display:block;height:100%}
 </style>
 </head>
@@ -222,11 +223,14 @@ table.qt{min-width:0;table-layout:fixed}.qt th,.qt td{border:0;padding:4px 0 4px
 <table class="qt"><thead><tr><th></th><th>Low season</th><th>High season</th></tr></thead><tbody>
 <tr><th scope="row">Nights a year</th><td><input inputmode="decimal" id="q_n0" value="450" aria-label="Nights a year, low season"></td><td><input inputmode="decimal" id="q_n1" value="400" aria-label="Nights a year, high season"></td></tr>
 <tr><th scope="row">The customer pays</th><td><input inputmode="decimal" id="q_a0" value="780" aria-label="The customer pays, low season"></td><td><input inputmode="decimal" id="q_a1" value="780" aria-label="The customer pays, high season"></td></tr>
-<tr><th scope="row">Your normal rate (BAR)</th><td><input inputmode="decimal" id="q_b0" value="950" aria-label="BAR, low season"></td><td><input inputmode="decimal" id="q_b1" value="1300" aria-label="BAR, high season"></td></tr>
+<tr><th scope="row">BAR on your own website</th><td><input inputmode="decimal" id="q_b0" value="950" aria-label="BAR, low season"></td><td><input inputmode="decimal" id="q_b1" value="1300" aria-label="BAR, high season"></td></tr>
 </tbody></table>
-<label for="q_bb">BAR when you are almost full</label><input inputmode="decimal" id="q_bb" value="1650">
+<p class="sm" style="margin:6px 0 0">BAR is the flexible rate on your own website, so there is no commission in it.</p>
+<label for="q_bb">BAR on your website when you are almost full</label><input inputmode="decimal" id="q_bb" value="1650">
 <label for="q_s">How many of the customer's nights are when you are almost full?</label>
 <select id="q_s"><option value="">I don't know</option><option value=".1">A few (about 10 %)</option><option value=".25">About a quarter</option><option value=".5">About half</option><option value=".75">Most of them (about 75 %)</option></select>
+<div class="q2"><div><label for="q_l">Average LOS (nights)</label><input inputmode="decimal" id="q_l" value="2" placeholder="Optional"></div><div><label for="q_c">Saving per stay-over night</label><input inputmode="decimal" id="q_c" value="120"></div></div>
+<p class="sm" style="margin:6px 0 0">Optional. LOS is the average number of nights per booking. A guest who stays longer needs fewer check-out cleans and linen changes. The saving is a full check-out clean minus a light daily clean. Leave the stay empty to skip it.</p>
 <p class="sm">All prices without VAT and in the same currency. Nothing is sent anywhere.</p>
 </form>
 <div class="qr" id="qr" aria-live="polite"></div>
@@ -579,12 +583,13 @@ function quick(v,T){
  var R=v.n0+v.n1;if(R<=0)return {err:"Write how many nights the customer has."};
  if((v.n0>0&&(!v.a0||!v.b0))||(v.n1>0&&(!v.a1||!v.b1)))return {err:"Write the customer's rate and your BAR for each season with nights."};
  if(!v.bb)return {err:"Write your BAR when you are almost full."};
- var N=[v.n0,v.n1],a=[v.a0,v.a1],B=[v.b0,v.b1],rev=N[0]*a[0]+N[1]*a[1],A=rev/R,o={R:R,A:A,lim:A/v.bb,N:N,a:a,s:v.s,rec:[0,0],gain:0,st:"G"};
+ var N=[v.n0,v.n1],a=[v.a0,v.a1],B=[v.b0,v.b1],rev=N[0]*a[0]+N[1]*a[1],A=rev/R,L=v.l>1?v.l:0,co=L?R-R/L:0,sav=co*v.c,o={R:R,A:A,lim:(rev+sav)/R/v.bb,N:N,a:a,s:v.s,rec:[0,0],gain:0,st:"G",L:L,co:co,sav:sav,low:v.n0/R};
  [0,1].forEach(function(i){var w=T*B[i];o.rec[i]=N[i]>0&&a[i]<w*.995?ceil5(w):a[i];if(o.rec[i]>a[i])o.st="Y"});
- if(v.s!==null){o.val=rev-v.s*R*v.bb;if(o.val<0){o.st="R";var need=v.s*R*v.bb-(N[0]*o.rec[0]+N[1]*o.rec[1]),i=N[1]>0?1:0;if(need>0){var w=ceil5(o.rec[i]+need/N[i]);if(w>v.bb){w=Math.max(o.rec[i],v.bb);o.cap=true}o.rec[i]=w}}}
+ if(v.s!==null){o.val=rev+sav-v.s*R*v.bb;if(o.val<0){o.st="R";var need=v.s*R*v.bb-(N[0]*o.rec[0]+N[1]*o.rec[1])-sav,i=N[1]>0?1:0;if(need>0){var w=ceil5(o.rec[i]+need/N[i]);if(w>v.bb){w=Math.max(o.rec[i],v.bb);o.cap=true}o.rec[i]=w}}}
  [0,1].forEach(function(i){o.gain+=N[i]*(o.rec[i]-a[i])});return o}
+function fmt1(x){return (Math.round(x*10)/10).toLocaleString("en-GB")}
 function drawQ(){
- var g=function(k){return Math.max(0,num($("q_"+k).value))},v={s:$("q_s").value===""?null:+$("q_s").value};["n0","n1","a0","a1","b0","b1","bb"].forEach(function(k){v[k]=g(k)});
+ var g=function(k){return Math.max(0,num($("q_"+k).value))},v={s:$("q_s").value===""?null:+$("q_s").value};["n0","n1","a0","a1","b0","b1","bb","l","c"].forEach(function(k){v[k]=g(k)});
  var o=quick(v,S.g),T=["Low season","High season"],h;
  if(o.err){$("qr").innerHTML="<p>"+o.err+"</p>";return}
  var L=Math.round(o.lim*100),never=o.lim>=1,near=o.s!==null&&!never&&Math.abs(o.s-o.lim)<=.15;
@@ -592,11 +597,14 @@ function drawQ(){
  if(!never){h+="<div class='lim' role='img' aria-label='Limit at "+L+" %'><i style='width:"+L+"%;background:var(--g)'></i><i style='width:"+(100-L)+"%;background:var(--r)'></i></div><p>That is more than <b>"+fmt(Math.floor(o.lim*o.R+1e-6))+" of "+fmt(o.R)+"</b> nights. The customer pays "+fmt(o.A)+" on average, and you could have sold those rooms at "+fmt(v.bb)+".</p>";
   if(o.s===null)h+="<p>Does that sound like this customer? Think of trade fairs, Tuesdays and Wednesdays, and your busiest months.</p>";
   else h+="<p>You say about "+pc(o.s)+". "+(o.val<0?"Then you would earn about <b>"+fmt(-o.val)+"</b> more without this agreement.":"Then the agreement is worth about <b>"+fmt(o.val)+"</b> to you.")+(near?" It is close to the limit, so it is worth finding the real number.":"")+"</p>"}
+ if(o.sav>0)h+="<p>The customer stays "+fmt1(o.L)+" nights per booking. Compared with one-night guests, that is about "+fmt(o.co)+" fewer check-outs a year, which saves you about <b>"+fmt(o.sav)+"</b>. This is included above.</p>";
+ var LP=Math.round(o.low*100);
+ if(o.N[0]>0&&o.N[1]>0)h+=o.low>1-.52+1e-9?"<p class='loy'><b>Loyal customer.</b> "+LP+" % of the nights are in low season, when you need them most. Keep that in mind before you raise the rate.</p>":"<p class='loy pb'><b>You may be plan B.</b> "+(100-LP)+" % of the nights are in high season. The customer mostly comes when you are busy, so the discount buys you little.</p>";
  var up=[];[0,1].forEach(function(i){if(o.rec[i]>o.a[i]+.5)up.push("<li>"+T[i]+": "+fmt(o.a[i])+" → <b>"+fmt(o.rec[i])+"</b></li>")});
  h+=up.length?"<p><b>Suggested rate</b></p><ul>"+up.join("")+"</ul><p>Worth <b>+"+fmt(o.gain)+"</b> a year at the same number of nights.</p>"+(o.cap?"<p>Even that does not cover what you lose. Agree that the rate is closed on your busiest nights, or consider letting the agreement go.</p>":""):"<p>The rate is at or above "+pc(S.g)+" of BAR in both seasons, so there is no need to raise it.</p>";
- h+="<p class='sm'>An estimate based on your own numbers, before room costs. It points you in the right direction, but it is not the full answer.</p><a class='btn solid' href='#tool'>Check all my agreements</a>";
+ h+="<p class='sm'>An estimate based on your own numbers, before other room costs. It points you in the right direction, but it is not the full answer.</p><a class='btn solid' href='#tool'>Check all my agreements</a>";
  $("qr").innerHTML=h}
-["n0","n1","a0","a1","b0","b1","bb","s"].forEach(function(k){$("q_"+k).addEventListener(k==="s"?"change":"input",function(){if(k!=="s")$("qx").hidden=true;drawQ()})});
+["n0","n1","a0","a1","b0","b1","bb","l","c","s"].forEach(function(k){$("q_"+k).addEventListener(k==="s"?"change":"input",function(){if(k!=="s")$("qx").hidden=true;drawQ()})});
 $("qf").onsubmit=function(e){e.preventDefault()};
 
 /* ---------- wiring ---------- */
